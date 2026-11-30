@@ -1,0 +1,19 @@
+{
+  "name": "parti-odasi",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Çok oyunculu parti oyunu; v20 oyun yenilemeleri ve içerik genişletmesi",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/v20-redesign-validation.js && node test/v16-content-validation.js && node test/v15-content-validation.js && node test/frame-to-film-validation.js && node test/film-multi-source-validation.js && node test/v14-feature-validation.js && node test/v13-feature-validation.js && node test/v12-feature-validation.js && node test/v10-feature-validation.js && node test/song-options-validation.js && node test/content-validation.js && node test/visual-games-validation.js && node test/new-games-validation.js && node test/media-resolution.js && node test/media-fallback-no-key.js && node test/server-smoke.js && node test/guess-arena-validation.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}
