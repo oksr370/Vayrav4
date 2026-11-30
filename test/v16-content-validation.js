@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const v16 = require('../data/v16-content');
+const films = require('../data/frame-to-film');
+const server = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+for (const key of ['CLOSEST','YKS','TF','QUIZ','LIAR','EMOJI','WYR','ML','CONNECTIONS','BLUFF','BIGGER','SURVEYS']) assert(v16[key].length >= 3, `v16 ${key} content missing`);
+assert(Object.values(v16.WORDS).every(x => x.length >= 6), 'v16 word lists incomplete');
+assert(v16.BIGGER.every(x => x.v === 0 || x.v === 1), 'v16 comparison answer invalid');
+assert(v16.SURVEYS.every(x => x.o.reduce((n,r)=>n+r[1],0)===100), 'v16 survey distribution must total 100');
+assert(films.catalog.length >= 50, 'expanded frame-to-film catalogue missing');
+assert(server.includes("require('./data/v16-content')") && html.includes('heightGuess'), 'v16 content or height game not connected');
+console.log('V16 content and height game validation passed.');

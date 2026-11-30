@@ -1,0 +1,18 @@
+const fs = require('fs');
+const path = require('path');
+const assert = require('assert');
+const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+assert(server.includes("'guessarena'"), 'game must be registered');
+assert(server.includes('function startGuessArenaStage'), 'four-stage initializer must exist');
+for (const kind of ['balls', 'trajectory', 'angle', 'percent']) assert(server.includes(`'${kind}'`), `missing ${kind} stage`);
+assert(server.includes('crypto.randomInt(15, 121)'), 'ball count range must be 15..120');
+assert(server.includes('r.guessArena.stage < 3'), 'the mode must advance through four stages');
+assert(server.includes('Math.abs(Number(a.v) - target)'), 'nearest-answer scoring must use error distance');
+assert(server.includes('r.phase === \'reveal\' ? r.guessArena.target : null'), 'target must remain hidden until reveal');
+assert(server.includes("r.game === 'guessarena'"), 'answer validation and state serialization must support mode');
+assert(html.includes("['guessarena'"), 'lobby must show the mode');
+assert(html.includes('function arenaUI'), 'client arena UI must exist');
+assert(html.includes('function sendArena()'), 'slider submissions must work');
+assert(html.includes('function instructionBand'), 'shared instruction band must exist');
+console.log('Guess Arena validation passed: four mini-games, hidden targets, nearest scoring, slider input and instruction band.');

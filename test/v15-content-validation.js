@@ -1,0 +1,24 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const extra = require('../data/v15-content');
+const server = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const media = fs.readFileSync(path.join(root, 'data', 'media.js'), 'utf8');
+
+assert(extra.EMOJI.length >= 20, 'Yeni emoji bilmeceleri eksik');
+assert(extra.TF.length >= 8 && extra.QUIZ.length >= 8 && extra.LIAR.length >= 4, 'Temel oyun içerikleri artırılmalı');
+assert(extra.WYR.length >= 4 && extra.ML.length >= 4, 'Sosyal oyun içerikleri artırılmalı');
+assert(extra.WORDS.easy.length >= 8 && extra.WORDS.medium.length >= 8 && extra.WORDS.hard.length >= 6, 'Kelimelik içerikleri eksik');
+assert(extra.CONNECTIONS.every(x => Array.isArray(x.w) && Array.isArray(x.a)), 'Bağdaştırıcı içerik biçimi hatalı');
+assert(extra.BLUFF.every(x => Array.isArray(x.fake) && x.fake.length >= 3), 'Palavra içerik biçimi hatalı');
+assert(extra.BIGGER.every(x => Number.isInteger(x.v) && x.v >= 0 && x.v <= 1), 'Hangisi daha büyük içerik biçimi hatalı');
+assert(extra.SURVEYS.every(x => x.o.reduce((n, row) => n + row[1], 0) === 100), 'Anket dağılımları 100 etmeli');
+assert(server.includes("require('./data/v15-content')"), 'Yeni içerik modülü sunucuya bağlanmamış');
+assert(html.includes('id=\"mergeCanvas\"') && html.includes('function renderMergedFace') && html.includes('ctx.globalAlpha=i===0?1:0.5'), 'Birleşik portre canvas üzerinde iki tam yüzü tek portrede harmanlamalı');
+assert(server.includes('r.guessArena.flight = { d:') && html.includes('f.d ||'), 'Tahmin aşamasında hedefe göre hesaplanan kısmi eğri yörünge gösterilmeli');
+assert(server.includes('targetHeight: item.targetHeight') && html.includes('id=\"heightGuess\"'), 'Boy tahmin oyunu ölçü ve kaydırıcıyla çalışmalı');
+assert(media.includes('async withYear =>'), 'TMDB yıl filtresiz yedek araması eksik');
+console.log('V15 content and visual updates validated.');

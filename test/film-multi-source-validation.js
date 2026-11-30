@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const mediaSource = fs.readFileSync(path.join(root, 'data', 'media.js'), 'utf8');
+const serverSource = fs.readFileSync(path.join(root, 'server.js'), 'utf8');
+assert(mediaSource.includes('resolveOpenverseFilm'), 'Openverse fallback missing');
+assert(mediaSource.includes('resolveCommonsFilm'), 'Wikimedia fallback missing');
+assert(serverSource.includes('frameToFilm.resolve(item, 5)'), 'film game must use the standalone multi-source resolver');
+const songMap = serverSource.slice(serverSource.indexOf('const songEmojiByTitle'), serverSource.indexOf('const emojiCount'));
+for (const title of ['kuzu kuzu','rolling in the deep','shape of you','highway to hell','set fire to the rain']) assert(songMap.includes(`'${title}'`), `word-by-word emoji mapping missing: ${title}`);
+assert(serverSource.includes("if (item.c === 'Şarkı')"), 'song emoji rules must be separated from generic emoji decoration');
+console.log('film-multi-source-validation: OK');
